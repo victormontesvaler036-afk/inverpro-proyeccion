@@ -1,1060 +1,15 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="author" content="Víctor Montes Valer | Arquitectura Financiera INVERPRO" />
-  <meta name="version" content="v1.0 — 22/12/2026" />
-  <title>PROYECCIÓN DE FINANCIAMIENTO INMOBILIARIO — INVERPRO</title>
-  <style>
-    :root {
-      --navy: #0F243E;
-      --navy-light: #1B3A5E;
-      --navy-soft: #F0F4F8;
-      --gold: #C59B27;
-      --gold-light: #F7F1DF;
-      --text: #1F2937;
-      --muted: #64748B;
-      --border: #CBD5E1;
-      --bg: #F4F6F9;
-      --white: #FFFFFF;
-      --success: #0F766E;
-      --success-bg: #ECFDF5;
-      --danger: #B91C1C;
-      --danger-bg: #FEF2F2;
-    }
+with open("Proyeccion_Financiamiento_INVERPRO-v2.html", "r", encoding="utf-8") as f:
+    html = f.read()
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+# 1. Update version metadata to v2.1
+html = html.replace('content="v1.0 — 22/12/2026"', 'content="v2.1 — 22/12/2026"')
+html = html.replace(
+    '<strong>Diseñado y Desarrollado por: Víctor Montes Valer | Arquitectura Financiera INVERPRO</strong> &nbsp;&bull;&nbsp; v1.0 — 22/12/2026',
+    '<strong>Diseñado y Desarrollado por: Víctor Montes Valer | Arquitectura Financiera INVERPRO</strong> &nbsp;&bull;&nbsp; v2.1 — 22/12/2026'
+)
 
-    body {
-      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.45;
-      padding-bottom: 64px;
-    }
-
-    /* HEADER */
-    .app-header {
-      background: linear-gradient(135deg, var(--navy) 0%, #163356 100%);
-      color: var(--white);
-      border-bottom: 4px solid var(--gold);
-      padding: 18px 24px;
-    }
-    .header-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-    .brand-title {
-      font-size: 1.25rem;
-      font-weight: 700;
-      letter-spacing: 0.4px;
-      color: var(--white);
-    }
-    .brand-subtitle {
-      font-size: 0.82rem;
-      color: #DCE5F0;
-      margin-top: 2px;
-    }
-    .btn-print {
-      background-color: var(--gold);
-      color: var(--navy);
-      border: none;
-      padding: 10px 18px;
-      border-radius: 6px;
-      font-weight: 700;
-      font-size: 0.9rem;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
-      transition: background 0.2s, transform 0.1s;
-    }
-    .btn-print:hover {
-      background-color: #d4aa32;
-    }
-    .btn-print:active {
-      transform: translateY(1px);
-    }
-
-    /* CONTAINER */
-    .container {
-      max-width: 1200px;
-      margin: 20px auto;
-      padding: 0 16px;
-    }
-
-    /* CARDS */
-    .card {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 18px 20px;
-      margin-bottom: 18px;
-      box-shadow: 0 1px 3px rgba(15, 36, 62, 0.06);
-    }
-    .card-title {
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--navy);
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      border-bottom: 2px solid var(--gold);
-      padding-bottom: 6px;
-      margin-bottom: 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    /* GRID */
-    .grid {
-      display: grid;
-      gap: 12px;
-    }
-    .grid-2 { grid-template-columns: repeat(2, 1fr); }
-    .grid-3 { grid-template-columns: repeat(3, 1fr); }
-    .grid-4 { grid-template-columns: repeat(4, 1fr); }
-
-    @media (max-width: 900px) {
-      .grid-4 { grid-template-columns: repeat(2, 1fr); }
-      .grid-3 { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (max-width: 600px) {
-      .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
-    }
-
-    /* FORMS */
-    .field label {
-      display: block;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--navy);
-      margin-bottom: 4px;
-    }
-    .field input,
-    .field select,
-    .field textarea {
-      width: 100%;
-      padding: 8px 10px;
-      border: 1px solid var(--border);
-      border-radius: 5px;
-      font-size: 0.9rem;
-      color: var(--text);
-      background: var(--white);
-      transition: border-color 0.2s;
-    }
-    .field input:focus,
-    .field select:focus,
-    .field textarea:focus {
-      outline: none;
-      border-color: var(--gold);
-      box-shadow: 0 0 0 2px rgba(197, 155, 39, 0.18);
-    }
-    .dual-group {
-      display: grid;
-      grid-template-columns: 1fr 1.2fr;
-      gap: 6px;
-    }
-    .input-hint {
-      font-size: 0.72rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    /* TERM PILLS */
-    .term-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 6px;
-    }
-    .term-pill {
-      padding: 5px 11px;
-      border: 1px solid var(--border);
-      background: var(--navy-soft);
-      color: var(--navy);
-      border-radius: 4px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .term-pill.active {
-      background: var(--navy);
-      color: var(--white);
-      border-color: var(--navy);
-    }
-
-    /* SCENARIO TABS */
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-    .tab-btn {
-      flex: 1 1 180px;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      background: var(--white);
-      color: var(--navy);
-      border-radius: 6px;
-      font-size: 0.83rem;
-      font-weight: 600;
-      cursor: pointer;
-      text-align: left;
-      transition: all 0.2s;
-    }
-    .tab-btn span {
-      display: block;
-      font-size: 0.7rem;
-      color: var(--gold);
-      text-transform: uppercase;
-      margin-bottom: 2px;
-    }
-    .tab-btn.active {
-      background: var(--navy);
-      color: var(--white);
-      border-color: var(--navy);
-      box-shadow: 0 2px 6px rgba(15, 36, 62, 0.2);
-    }
-    .tab-btn.active span {
-      color: #F2D16B;
-    }
-
-    /* KPI CARDS */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-    @media (max-width: 850px) {
-      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-    .kpi-card {
-      background: var(--navy-soft);
-      border-left: 4px solid var(--navy);
-      border-radius: 6px;
-      padding: 12px 14px;
-    }
-    .kpi-card.gold {
-      border-left-color: var(--gold);
-      background: var(--gold-light);
-    }
-    .kpi-label {
-      font-size: 0.74rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--muted);
-      letter-spacing: 0.3px;
-    }
-    .kpi-value {
-      font-size: 1.3rem;
-      font-weight: 800;
-      color: var(--navy);
-      margin-top: 4px;
-    }
-    .kpi-sub {
-      font-size: 0.75rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    /* RESULT BANNERS */
-    .result-box {
-      background: var(--navy-soft);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--gold);
-      border-radius: 6px;
-      padding: 14px;
-      margin-top: 12px;
-    }
-    .result-box.success {
-      background: var(--success-bg);
-      border-left-color: var(--success);
-    }
-    .result-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-    }
-    @media (max-width: 850px) {
-      .result-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-    .r-item .r-lbl { font-size: 0.72rem; color: var(--muted); font-weight: 600; text-transform: uppercase; }
-    .r-item .r-val { font-size: 1.05rem; font-weight: 700; color: var(--navy); }
-
-    /* TABLES */
-    .table-wrap {
-      overflow-x: auto;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.84rem;
-    }
-    thead th {
-      background: var(--navy);
-      color: var(--white);
-      padding: 9px 10px;
-      text-align: right;
-      font-weight: 600;
-      border: 1px solid var(--navy);
-      white-space: nowrap;
-    }
-    thead th:first-child,
-    tbody td:first-child {
-      text-align: center;
-    }
-    tbody td {
-      padding: 7px 10px;
-      border-bottom: 1px solid #E2E8F0;
-      text-align: right;
-      font-variant-numeric: tabular-nums;
-    }
-    tbody tr:nth-child(even) {
-      background: #F8FAFC;
-    }
-    tbody tr.highlight-row {
-      background: var(--gold-light);
-      font-weight: 700;
-    }
-    tfoot td {
-      background: var(--navy-soft);
-      font-weight: 700;
-      color: var(--navy);
-      padding: 9px 10px;
-      border-top: 2px solid var(--navy);
-      text-align: right;
-      font-variant-numeric: tabular-nums;
-    }
-    tfoot td:first-child {
-      text-align: center;
-    }
-
-    /* NOTES TOOLBAR */
-    .notes-toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      margin-bottom: 10px;
-    }
-    .btn-sm {
-      padding: 6px 12px;
-      border: 1px solid var(--navy);
-      background: var(--white);
-      color: var(--navy);
-      border-radius: 4px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .btn-sm:hover {
-      background: var(--navy-soft);
-    }
-
-    /* PRINT ONLY HEADER */
-    .print-only-header {
-      display: none;
-    }
-
-    /* CLOSING & SIGNATURES */
-    .closing-block {
-      page-break-inside: avoid;
-      break-inside: avoid;
-    }
-    .legal-list {
-      font-size: 0.8rem;
-      color: var(--text);
-      white-space: pre-wrap;
-      line-height: 1.5;
-      background: #FAFBFC;
-      border: 1px solid var(--border);
-      padding: 12px 14px;
-      border-radius: 5px;
-    }
-    .signatures {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 48px;
-      margin-top: 48px;
-      padding: 0 24px;
-    }
-    .sig-box {
-      text-align: center;
-    }
-    .sig-line {
-      border-top: 1.5px solid var(--navy);
-      padding-top: 8px;
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--navy);
-    }
-    .sig-sub {
-      font-size: 0.76rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    /* PROTECTED FIXED FOOTER */
-    #inverpro-protected-footer {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: var(--navy);
-      color: var(--white);
-      border-top: 2px solid var(--gold);
-      text-align: center;
-      font-size: 0.76rem;
-      padding: 8px 16px;
-      z-index: 9999;
-      letter-spacing: 0.3px;
-    }
-    #inverpro-protected-footer strong {
-      color: #F2D16B;
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 12px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      background: var(--gold-light);
-      color: var(--navy);
-      border: 1px solid var(--gold);
-    }
-
-    .hidden { display: none !important; }
-
-    /* PRINT STYLES (A4) */
-    @page {
-      size: A4 portrait;
-      margin: 12mm 12mm 18mm 12mm;
-    }
-    @media print {
-      body {
-        background: var(--white);
-        color: #000;
-        padding-bottom: 24px;
-        font-size: 11px;
-      }
-      .no-print {
-        display: none !important;
-      }
-      .print-only-header {
-        display: block;
-        border-bottom: 3px solid var(--gold);
-        padding-bottom: 10px;
-        margin-bottom: 14px;
-      }
-      .print-top-bar {
-        background: var(--navy) !important;
-        color: var(--white) !important;
-        padding: 10px 14px;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-      }
-      .print-meta-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 6px 14px;
-        padding: 10px 4px 4px 4px;
-        font-size: 10.5px;
-      }
-      .print-meta-grid div strong {
-        color: var(--navy);
-      }
-      .container {
-        max-width: 100%;
-        margin: 0;
-        padding: 0;
-      }
-      .card {
-        border: 1px solid #CBD5E1;
-        box-shadow: none;
-        padding: 10px 12px;
-        margin-bottom: 10px;
-      }
-      .kpi-grid {
-        grid-template-columns: repeat(4, 1fr) !important;
-        gap: 8px;
-        margin-bottom: 10px;
-        page-break-inside: avoid;
-      }
-      .kpi-card {
-        padding: 8px 10px;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-      }
-      .kpi-value {
-        font-size: 14px;
-      }
-      table {
-        font-size: 9.5px;
-      }
-      thead th {
-        background: var(--navy) !important;
-        color: var(--white) !important;
-        padding: 5px 6px;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-      }
-      tbody tr {
-        page-break-inside: avoid;
-        break-inside: avoid;
-      }
-      tbody td {
-        padding: 4px 6px;
-      }
-      tfoot td {
-        padding: 5px 6px;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-      }
-      .closing-block {
-        page-break-inside: avoid !important;
-        break-inside: avoid !important;
-        margin-top: 12px;
-      }
-      .signatures {
-        margin-top: 38px;
-      }
-      #inverpro-protected-footer {
-        position: fixed;
-        bottom: 0;
-        left: 0;
-        right: 0;
-        background: var(--navy) !important;
-        color: var(--white) !important;
-        padding: 5px 10px;
-        font-size: 9px;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-      }
-      #legalNotesPrintWrapper.exclude-print {
-        display: none !important;
-      }
-    }
-  </style>
-</head>
-<body>
-
-  <!-- SCREEN HEADER -->
-  <header class="app-header no-print">
-    <div class="header-inner">
-      <div>
-        <div class="brand-title">PROYECCIÓN DE FINANCIAMIENTO INMOBILIARIO — INVERPRO</div>
-        <div class="brand-subtitle">Método INVERPRO (Interés Simple Global + Regla del 78) | Simulador Comercial Autónomo</div>
-      </div>
-      <button type="button" class="btn-print" onclick="emitirProformaPDF()">
-        &#128424; Emitir Proforma PDF / Imprimir
-      </button>
-    </div>
-  </header>
-
-  <main class="container">
-
-    <!-- PRINT-ONLY PROFORMA HEADER -->
-    <section class="print-only-header" id="printHeader">
-      <div class="print-top-bar">
-        <div>
-          <div style="font-size: 14px; font-weight: 800; letter-spacing: 0.4px;">PROYECCIÓN DE FINANCIAMIENTO INMOBILIARIO — INVERPRO</div>
-          <div style="font-size: 10px; color: #E2E8F0;">Proforma Comercial Referencial | Sistema Financiero INVERPRO</div>
-        </div>
-        <div style="text-align: right; font-size: 10px;">
-          <div><strong>N° Proforma:</strong> <span id="pProformaNum"></span></div>
-          <div><strong>Fecha de Emisión:</strong> <span id="pFechaEmision"></span></div>
-        </div>
-      </div>
-      <div class="print-meta-grid">
-        <div><strong>Cliente:</strong> <span id="pCliente"></span></div>
-        <div><strong>DNI / RUC:</strong> <span id="pDni"></span></div>
-        <div><strong>Teléfono:</strong> <span id="pTelefono"></span></div>
-        <div><strong>Proyecto / Lote:</strong> <span id="pProyecto"></span></div>
-        <div><strong>Asesor Comercial:</strong> <span id="pAsesor"></span></div>
-        <div><strong>Escenario:</strong> <span id="pEscenario"></span></div>
-      </div>
-    </section>
-
-    <!-- DATOS DE PROFORMA (EDITABLE ON SCREEN) -->
-    <section class="card no-print">
-      <div class="card-title">
-        <span>Datos de la Proforma y del Cliente</span>
-        <span class="badge" id="badgeProforma">INV-</span>
-      </div>
-      <div class="grid grid-3">
-        <div class="field">
-          <label for="inCliente">Nombre del Cliente</label>
-          <input type="text" id="inCliente" placeholder="Opcional (si queda vacío imprime línea manual)" />
-        </div>
-        <div class="field">
-          <label for="inDni">DNI / RUC</label>
-          <input type="text" id="inDni" placeholder="Ej. 45896321" />
-        </div>
-        <div class="field">
-          <label for="inTelefono">Teléfono / Celular</label>
-          <input type="text" id="inTelefono" placeholder="Ej. 999 888 777" />
-        </div>
-        <div class="field">
-          <label for="inProyecto">Proyecto / Manzana / Lote</label>
-          <input type="text" id="inProyecto" placeholder="Ej. Residencial El Sol — Mz. B Lt. 12" />
-        </div>
-        <div class="field">
-          <label for="inAsesor">Asesor Comercial</label>
-          <input type="text" id="inAsesor" placeholder="Nombre del asesor" />
-        </div>
-        <div class="field">
-          <label for="inFecha">Fecha de Emisión</label>
-          <input type="date" id="inFecha" />
-        </div>
-      </div>
-    </section>
-
-    <!-- PARÁMETROS BASE -->
-    <section class="card no-print">
-      <div class="card-title">Parámetros Base del Lote y Financiamiento</div>
-      <div class="grid grid-4">
-        <div class="field">
-          <label for="inPrecioM2">Precio por m² (USD)</label>
-          <input type="number" id="inPrecioM2" value="180" min="0" step="0.01" />
-        </div>
-        <div class="field">
-          <label for="inArea">Área del Lote (m²)</label>
-          <input type="number" id="inArea" value="200" min="1" step="0.01" />
-        </div>
-        <div class="field">
-          <label>Cuota Inicial Dual (% / USD)</label>
-          <div class="dual-group">
-            <input type="number" id="inInicialPct" value="20" min="0" max="100" step="0.01" title="Porcentaje (%)" />
-            <input type="number" id="inInicialUsd" value="7200" min="0" step="0.01" title="Monto Fijo (USD)" />
-          </div>
-          <div class="input-hint">Sincronización automática % &harr; USD</div>
-        </div>
-        <div class="field">
-          <label for="inTasaMensual">Interés Mensual Simple (%)</label>
-          <input type="number" id="inTasaMensual" value="1.0" min="0" step="0.01" />
-          <div class="input-hint">Tasa flat mensual sobre saldo</div>
-        </div>
-      </div>
-      <div style="margin-top: 14px;">
-        <label style="display:block; font-size:0.78rem; font-weight:600; color:var(--navy); margin-bottom:6px;">Plazo de Financiamiento (meses)</label>
-        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px;">
-          <div class="term-pills" id="termPills">
-            <button type="button" class="term-pill" data-term="12">12 m</button>
-            <button type="button" class="term-pill" data-term="24">24 m</button>
-            <button type="button" class="term-pill active" data-term="36">36 m</button>
-            <button type="button" class="term-pill" data-term="48">48 m</button>
-            <button type="button" class="term-pill" data-term="60">60 m</button>
-          </div>
-          <div style="display:flex; align-items:center; gap:6px;">
-            <span style="font-size:0.8rem; color:var(--muted);">Personalizado:</span>
-            <input type="number" id="inPlazo" value="36" min="1" max="360" step="1" style="width:82px; padding:6px 8px; border:1px solid var(--border); border-radius:4px;" />
-            <span style="font-size:0.8rem; color:var(--muted);">meses</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- KPI SUMMARY (ALWAYS VISIBLE & 4-COL IN PRINT) -->
-    <section class="kpi-grid">
-      <div class="kpi-card">
-        <div class="kpi-label">Precio Total del Lote</div>
-        <div class="kpi-value" id="kpiPrecio">$ 0.00</div>
-        <div class="kpi-sub" id="kpiPrecioSub">0 m² × $ 0.00</div>
-      </div>
-      <div class="kpi-card gold">
-        <div class="kpi-label">Cuota Inicial</div>
-        <div class="kpi-value" id="kpiInicial">$ 0.00</div>
-        <div class="kpi-sub" id="kpiInicialSub">0.00% del lote</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Capital a Financiar</div>
-        <div class="kpi-value" id="kpiSaldo">$ 0.00</div>
-        <div class="kpi-sub" id="kpiInteresSub">Interés total: $ 0.00</div>
-      </div>
-      <div class="kpi-card gold">
-        <div class="kpi-label">Cuota Mensual Fija</div>
-        <div class="kpi-value" id="kpiCuota">$ 0.00</div>
-        <div class="kpi-sub" id="kpiPlazoSub">36 meses | Tasa 1.00%</div>
-      </div>
-    </section>
-
-    <!-- SCENARIO TABS -->
-    <nav class="tabs no-print" aria-label="Escenarios Comerciales">
-      <button type="button" class="tab-btn active" data-esc="1">
-        <span>Escenario 1</span>Venta Normal (Estándar)
-      </button>
-      <button type="button" class="tab-btn" data-esc="2">
-        <span>Escenario 2</span>Cancelación Total Anticipada
-      </button>
-      <button type="button" class="tab-btn" data-esc="3">
-        <span>Escenario 3</span>Cambio a Lote Menor Cuantía
-      </button>
-      <button type="button" class="tab-btn" data-esc="4">
-        <span>Escenario 4</span>Cambio a Lote Mayor / Plazo
-      </button>
-      <button type="button" class="tab-btn" data-esc="5">
-        <span>Escenario 5</span>Abono Extraordinario Capital
-      </button>
-    </nav>
-
-    <!-- SCENARIO CONTROLS -->
-    <section class="card" id="scenarioPanel">
-      <div class="card-title">
-        <span id="scenarioTitle">Escenario 1 — Venta Normal (Estándar)</span>
-        <span class="badge" id="scenarioBadge">Método INVERPRO</span>
-      </div>
-
-      <!-- ESC 1 -->
-      <div id="esc1Body">
-        <p style="font-size:0.84rem; color:var(--muted); margin-bottom:10px;">
-          Comparativa rápida de cuotas mensuales fijas según plazos estándar (con la misma inicial y tasa mensual simple).
-        </p>
-        <div class="table-wrap">
-          <table id="tblComparativa">
-            <thead>
-              <tr>
-                <th>Plazo</th>
-                <th>Capital a Financiar</th>
-                <th>Interés Total Simple</th>
-                <th>Total a Pagar (Crédito)</th>
-                <th>Cuota Mensual Fija</th>
-              </tr>
-            </thead>
-            <tbody></tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- ESC 2 -->
-      <div id="esc2Body" class="hidden">
-        <div class="grid grid-3 no-print">
-          <div class="field">
-            <label for="e2Mes">Mes de Cancelación (k cuotas pagadas)</label>
-            <input type="number" id="e2Mes" value="12" min="1" step="1" />
-          </div>
-          <div class="field">
-            <label for="e2AjustePct">Penalidad (+) o Descuento (-) %</label>
-            <input type="number" id="e2AjustePct" value="0" step="0.1" />
-            <div class="input-hint">Ej. +5 penalidad | -5 descuento sobre capital</div>
-          </div>
-          <div class="field">
-            <label for="e2Mora">Mora / cargos previos (USD)</label>
-            <input type="number" id="e2Mora" value="0" min="0" step="0.01" />
-          </div>
-        </div>
-        <div class="result-box success" id="e2Result"></div>
-      </div>
-
-      <!-- ESC 3 -->
-      <div id="esc3Body" class="hidden">
-        <div class="grid grid-4 no-print">
-          <div class="field">
-            <label for="e3Mes">Mes de traslado (k cuotas pagadas)</label>
-            <input type="number" id="e3Mes" value="12" min="1" step="1" />
-          </div>
-          <div class="field">
-            <label for="e3RetPct">Retención Administrativa (%)</label>
-            <input type="number" id="e3RetPct" value="0" min="0" max="100" step="0.1" />
-          </div>
-          <div class="field">
-            <label for="e3NuevoPrecio">Precio Nuevo Lote Menor (USD)</label>
-            <input type="number" id="e3NuevoPrecio" value="25000" min="0" step="0.01" />
-          </div>
-          <div class="field">
-            <label for="e3NuevoPlazo">Nuevo Plazo (meses)</label>
-            <input type="number" id="e3NuevoPlazo" value="24" min="1" max="360" step="1" />
-          </div>
-        </div>
-        <div class="grid grid-2 no-print" style="margin-top:10px;">
-          <div class="field">
-            <label for="e3NuevaTasa">Nueva Tasa Mensual Simple (%)</label>
-            <input type="number" id="e3NuevaTasa" value="1.0" min="0" step="0.01" />
-          </div>
-        </div>
-        <div class="result-box" id="e3Result"></div>
-      </div>
-
-      <!-- ESC 4 -->
-      <div id="esc4Body" class="hidden">
-        <div class="grid grid-4 no-print">
-          <div class="field">
-            <label for="e4Mes">Mes de traslado (k cuotas pagadas)</label>
-            <input type="number" id="e4Mes" value="12" min="1" step="1" />
-          </div>
-          <div class="field">
-            <label for="e4RetPct">Retención Administrativa (%)</label>
-            <input type="number" id="e4RetPct" value="0" min="0" max="100" step="0.1" />
-          </div>
-          <div class="field">
-            <label for="e4NuevoPrecio">Precio Nuevo Lote Mayor (USD)</label>
-            <input type="number" id="e4NuevoPrecio" value="50000" min="0" step="0.01" />
-          </div>
-          <div class="field">
-            <label for="e4NuevoPlazo">Nuevo Plazo (meses)</label>
-            <input type="number" id="e4NuevoPlazo" value="48" min="1" max="360" step="1" />
-          </div>
-        </div>
-        <div class="grid grid-2 no-print" style="margin-top:10px;">
-          <div class="field">
-            <label for="e4NuevaTasa">Nueva Tasa Mensual Simple (%)</label>
-            <input type="number" id="e4NuevaTasa" value="1.0" min="0" step="0.01" />
-          </div>
-        </div>
-        <div class="result-box" id="e4Result"></div>
-      </div>
-
-      <!-- ESC 5 -->
-      <div id="esc5Body" class="hidden">
-        <div class="grid grid-3 no-print">
-          <div class="field">
-            <label for="e5Mes">Mes del abono extraordinario (k)</label>
-            <input type="number" id="e5Mes" value="12" min="1" step="1" />
-          </div>
-          <div class="field">
-            <label for="e5Abono">Monto Abono Directo a Capital (USD)</label>
-            <input type="number" id="e5Abono" value="5000" min="0" step="0.01" />
-          </div>
-          <div class="field">
-            <label for="e5Modo">Modalidad de Recálculo</label>
-            <select id="e5Modo">
-              <option value="A">(A) Mantener plazo y reducir cuota mensual</option>
-              <option value="B">(B) Mantener cuota y reducir plazo restante</option>
-            </select>
-          </div>
-        </div>
-        <div class="result-box" id="e5Result"></div>
-      </div>
-    </section>
-
-    <!-- CRONOGRAMA -->
-    <section class="card">
-      <div class="card-title">
-        <span id="scheduleTitle">Cronograma de Pagos (Método INVERPRO — Regla del 78)</span>
-        <span class="badge" id="scheduleBadge">SD = 666</span>
-      </div>
-      <div class="table-wrap">
-        <table id="tblCronograma">
-          <thead>
-            <tr>
-              <th>N° Cuota</th>
-              <th>Saldo Inicial (USD)</th>
-              <th>Amortización Capital</th>
-              <th>Interés (Regla del 78)</th>
-              <th>Cuota Fija Total</th>
-              <th>Saldo Final (USD)</th>
-            </tr>
-          </thead>
-          <tbody></tbody>
-          <tfoot>
-            <tr>
-              <td>TOTAL</td>
-              <td>—</td>
-              <td id="ftAmort">$ 0.00</td>
-              <td id="ftInteres">$ 0.00</td>
-              <td id="ftCuota">$ 0.00</td>
-              <td>$ 0.00</td>
-            </tr>
-          </tfoot>
-        </table>
-      </div>
-    </section>
-
-    <!-- NOTAS LEGALES (EDICIÓN) + BLOQUE INSEPARABLE DE CIERRE -->
-    <section class="card no-print">
-      <div class="card-title">Módulo de Notas Legales y Condiciones Comerciales</div>
-      <div class="notes-toolbar">
-        <label style="display:flex; align-items:center; gap:6px; font-size:0.84rem; font-weight:600; color:var(--navy); cursor:pointer;">
-          <input type="checkbox" id="chkIncludeLegal" checked /> Incluir en el PDF / Impresión
-        </label>
-        <input type="file" id="fileLegalTxt" accept=".txt" style="display:none;" />
-        <button type="button" class="btn-sm" onclick="document.getElementById('fileLegalTxt').click()">Adjuntar archivo .TXT</button>
-        <button type="button" class="btn-sm" onclick="restaurarTextoBase()">Restaurar texto base</button>
-      </div>
-      <div class="field">
-        <textarea id="txtLegalNotes" rows="7"></textarea>
-      </div>
-    </section>
-
-    <section class="closing-block" id="legalNotesPrintWrapper">
-      <div class="card">
-        <div class="card-title" style="margin-bottom:8px;">Condiciones Comerciales y Cláusulas Legales</div>
-        <div class="legal-list" id="legalNotesPreview"></div>
-        <div class="signatures">
-          <div class="sig-box">
-            <div class="sig-line">CLIENTE / COMPRADOR</div>
-            <div class="sig-sub" id="sigClienteNombre">Nombre y Firma / DNI</div>
-          </div>
-          <div class="sig-box">
-            <div class="sig-line">ASESOR COMERCIAL INVERPRO</div>
-            <div class="sig-sub" id="sigAsesorNombre">Representante Autorizado</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- PROTECTED FOOTER -->
-  <footer id="inverpro-protected-footer">
-    <strong>Diseñado y Desarrollado por: Víctor Montes Valer | Arquitectura Financiera INVERPRO</strong> &nbsp;&bull;&nbsp; v1.0 — 22/12/2026
-  </footer>
-
-  <script>
-    (function () {
-      const FOOTER_ID = 'inverpro-protected-footer';
-      const FOOTER_HTML = '<strong>Diseñado y Desarrollado por: Víctor Montes Valer | Arquitectura Financiera INVERPRO</strong> &nbsp;&bull;&nbsp; v1.0 — 22/12/2026';
-
-      const TEXTO_BASE_LEGAL = [
-        '1. Validez de la Proforma: La presente proyección tiene carácter referencial y una vigencia de siete (07) días calendario a partir de su fecha de emisión, sujeta a disponibilidad del lote seleccionado.',
-        '2. Modalidad de Financiamiento: Los cálculos se rigen bajo el sistema financiero INVERPRO (interés simple global distribuido mediante método de suma de dígitos descendente).',
-        '3. Pagos y Mora: Las cuotas mensuales deberán abonarse puntualmente en las fechas establecidas en el cronograma. El retraso en el pago generará los intereses moratorios y gastos administrativos estipulados en el contrato de compraventa.',
-        '4. Liquidación Anticipada y Cambio de Lote: Toda cancelación anticipada, abono extraordinario o traslado de capital hacia otro inmueble estará sujeto a evaluación, liquidación de saldos y aplicación de las políticas vigentes de INVERPRO a la fecha de solicitud.',
-        '5. Gastos Notariales y Registrales: El precio del lote no incluye gastos de minuta, escritura pública, alcabala ni derechos registrales ante SUNARP, los cuales serán asumidos íntegramente por el comprador.'
-      ].join('\n');
-
-      let currentScenario = 1;
-      let syncingDual = false;
-
-      // Utility: Round 2 decimals accurately
-      function r2(n) {
-        return Math.round((Number(n) + Number.EPSILON) * 100) / 100;
-      }
-
-      function fmt(n) {
-        const val = r2(n);
-        return '$ ' + val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      }
-
-      function generarNumeroProforma() {
-        const d = new Date();
-        const pad = (x) => String(x).padStart(2, '0');
-        return `INV-${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}`;
-      }
-
-      // Core Mathematical Engine: INVERPRO Method (Flat Interest + Rule of 78 + Exact Closing)
-      function calcularCronogramaINVERPRO(saldo, tasaMensualPct, plazo) {
-        saldo = r2(Math.max(0, saldo));
-        plazo = Math.max(1, Math.floor(plazo));
-        tasaMensualPct = Math.max(0, Number(tasaMensualPct) || 0);
-
-        const interesTotal = r2(saldo * (tasaMensualPct / 100) * plazo);
-        const cuotaFija = r2((saldo + interesTotal) / plazo);
-        const sd = (plazo * (plazo + 1)) / 2;
-
-        const rows = [];
-        let saldoActual = saldo;
-        let sumInteresPrev = 0;
-        let sumAmort = 0;
-        let sumInteres = 0;
-        let sumCuota = 0;
-
-        for (let t = 1; t <= plazo; t++) {
-          let interes_t, amort_t, cuota_t, saldoFinal;
-
-          if (t < plazo) {
-            interes_t = r2(interesTotal * ((plazo - t + 1) / sd));
-            amort_t = r2(cuotaFija - interes_t);
-            if (amort_t > saldoActual) {
-              amort_t = saldoActual;
-            }
-            cuota_t = r2(amort_t + interes_t);
-            saldoFinal = r2(saldoActual - amort_t);
-            sumInteresPrev = r2(sumInteresPrev + interes_t);
-          } else {
-            // Exact residual adjustment on last installment (t = N)
-            amort_t = r2(saldoActual);
-            interes_t = r2(interesTotal - sumInteresPrev);
-            if (interes_t < 0) interes_t = 0;
-            cuota_t = r2(amort_t + interes_t);
-            saldoFinal = 0.00;
-          }
-
-          rows.push({
-            t,
-            saldoInicial: saldoActual,
-            amort: amort_t,
-            interes: interes_t,
-            cuota: cuota_t,
-            saldoFinal
-          });
-
-          saldoActual = saldoFinal;
-          sumAmort = r2(sumAmort + amort_t);
-          sumInteres = r2(sumInteres + interes_t);
-          sumCuota = r2(sumCuota + cuota_t);
-        }
-
-        return {
-          saldo,
-          tasaMensualPct,
-          plazo,
-          sd,
-          interesTotal,
-          cuotaFija,
-          rows,
-          totales: { sumAmort, sumInteres, sumCuota }
-        };
-      }
-
-      function getBaseParams() {
-        const precioM2 = Number(document.getElementById('inPrecioM2').value) || 0;
-        const area = Number(document.getElementById('inArea').value) || 0;
-        const precioTotal = r2(precioM2 * area);
-        const inicialUsd = r2(Math.min(precioTotal, Number(document.getElementById('inInicialUsd').value) || 0));
-        const inicialPct = precioTotal > 0 ? r2((inicialUsd / precioTotal) * 100) : 0;
-        const saldo = r2(Math.max(0, precioTotal - inicialUsd));
-        const tasa = Math.max(0, Number(document.getElementById('inTasaMensual').value) || 0);
-        const plazo = Math.max(1, Math.floor(Number(document.getElementById('inPlazo').value) || 1));
-
-        return { precioM2, area, precioTotal, inicialUsd, inicialPct, saldo, tasa, plazo };
-      }
-
-      function syncInicialDesdePct() {
-        if (syncingDual) return;
-        syncingDual = true;
-        const precioM2 = Number(document.getElementById('inPrecioM2').value) || 0;
-        const area = Number(document.getElementById('inArea').value) || 0;
-        const precioTotal = r2(precioM2 * area);
-        let pct = Number(document.getElementById('inInicialPct').value) || 0;
-        if (pct < 0) pct = 0;
-        if (pct > 100) pct = 100;
-        document.getElementById('inInicialUsd').value = r2(precioTotal * (pct / 100)).toFixed(2);
-        syncingDual = false;
-      }
-
-      function syncInicialDesdeUsd() {
-        if (syncingDual) return;
-        syncingDual = true;
-        const precioM2 = Number(document.getElementById('inPrecioM2').value) || 0;
-        const area = Number(document.getElementById('inArea').value) || 0;
-        const precioTotal = r2(precioM2 * area);
-        let usd = Number(document.getElementById('inInicialUsd').value) || 0;
-        if (usd < 0) usd = 0;
-        if (usd > precioTotal) usd = precioTotal;
-        const pct = precioTotal > 0 ? r2((usd / precioTotal) * 100) : 0;
-        document.getElementById('inInicialPct').value = pct.toFixed(2);
-        syncingDual = false;
-      }
-
-      function renderTable(sched, highlightMes) {
+# 2. Replace renderTable and renderComparativa with DocumentFragment batching + separate text/math updates + debounce + clean observer
+old_js_tail = r'''      function renderTable(sched, highlightMes) {
         const tbody = document.querySelector('#tblCronograma tbody');
         tbody.innerHTML = '';
         sched.rows.forEach((row) => {
@@ -1073,7 +28,6 @@
         document.getElementById('ftAmort').textContent = fmt(sched.totales.sumAmort);
         document.getElementById('ftInteres').textContent = fmt(sched.totales.sumInteres);
         document.getElementById('ftCuota').textContent = fmt(sched.totales.sumCuota);
-        document.getElementById('scheduleBadge').textContent = `SD = ${sched.sd}`;
       }
 
       function renderComparativa(base) {
@@ -1096,23 +50,57 @@
           `;
           tbody.appendChild(tr);
         });
+      }'''
+
+new_js_tail = r'''      let calcTimer = null;
+      let isPrinting = false;
+
+      function renderTable(sched, highlightMes) {
+        const tbody = document.querySelector('#tblCronograma tbody');
+        const frag = document.createDocumentFragment();
+        sched.rows.forEach((row) => {
+          const tr = document.createElement('tr');
+          if (highlightMes && row.t === highlightMes) tr.className = 'highlight-row';
+          tr.innerHTML = `
+            <td>${row.t}</td>
+            <td>${fmt(row.saldoInicial)}</td>
+            <td>${fmt(row.amort)}</td>
+            <td>${fmt(row.interes)}</td>
+            <td>${fmt(row.cuota)}</td>
+            <td>${fmt(row.saldoFinal)}</td>
+          `;
+          frag.appendChild(tr);
+        });
+        tbody.replaceChildren(frag);
+        document.getElementById('ftAmort').textContent = fmt(sched.totales.sumAmort);
+        document.getElementById('ftInteres').textContent = fmt(sched.totales.sumInteres);
+        document.getElementById('ftCuota').textContent = fmt(sched.totales.sumCuota);
       }
 
-      function updateAll() {
-        const base = getBaseParams();
-        const schedBase = calcularCronogramaINVERPRO(base.saldo, base.tasa, base.plazo);
+      function renderComparativa(base) {
+        const plazos = [12, 24, 36, 48, 60];
+        if (!plazos.includes(base.plazo)) plazos.push(base.plazo);
+        plazos.sort((a, b) => a - b);
 
-        // Update KPIs
-        document.getElementById('kpiPrecio').textContent = fmt(base.precioTotal);
-        document.getElementById('kpiPrecioSub').textContent = `${base.area} m² × ${fmt(base.precioM2)}`;
-        document.getElementById('kpiInicial').textContent = fmt(base.inicialUsd);
-        document.getElementById('kpiInicialSub').textContent = `${base.inicialPct.toFixed(2)}% del lote`;
-        document.getElementById('kpiSaldo').textContent = fmt(base.saldo);
-        document.getElementById('kpiInteresSub').textContent = `Interés total: ${fmt(schedBase.interesTotal)}`;
-        document.getElementById('kpiCuota').textContent = fmt(schedBase.cuotaFija);
-        document.getElementById('kpiPlazoSub').textContent = `${base.plazo} meses | Tasa ${base.tasa.toFixed(2)}%`;
+        const tbody = document.querySelector('#tblComparativa tbody');
+        const frag = document.createDocumentFragment();
+        plazos.forEach((p) => {
+          const s = calcularCronogramaINVERPRO(base.saldo, base.tasa, p);
+          const tr = document.createElement('tr');
+          if (p === base.plazo) tr.className = 'highlight-row';
+          tr.innerHTML = `
+            <td>${p} meses</td>
+            <td>${fmt(base.saldo)}</td>
+            <td>${fmt(s.interesTotal)}</td>
+            <td>${fmt(base.saldo + s.interesTotal)}</td>
+            <td>${fmt(s.cuotaFija)}</td>
+          `;
+          frag.appendChild(tr);
+        });
+        tbody.replaceChildren(frag);
+      }
 
-        // Sync Print Header
+      function updateTextMetaOnly() {
         const blank = (v) => (v && v.trim() !== '' ? v.trim() : '________________________');
         const cli = document.getElementById('inCliente').value;
         const ase = document.getElementById('inAsesor').value;
@@ -1124,172 +112,61 @@
         document.getElementById('pFechaEmision').textContent = document.getElementById('inFecha').value || blank('');
         document.getElementById('sigClienteNombre').textContent = cli.trim() ? cli.trim() : 'Nombre y Firma / DNI';
         document.getElementById('sigAsesorNombre').textContent = ase.trim() ? ase.trim() : 'Representante Autorizado';
-
-        // Legal Notes preview
         document.getElementById('legalNotesPreview').textContent = document.getElementById('txtLegalNotes').value;
         const wrapper = document.getElementById('legalNotesPrintWrapper');
-        if (document.getElementById('chkIncludeLegal').checked) {
-          wrapper.classList.remove('exclude-print');
-        } else {
-          wrapper.classList.add('exclude-print');
-        }
-
-        // Scenario Logic
-        const escTitles = {
-          1: 'Escenario 1 — Venta Normal (Estándar)',
-          2: 'Escenario 2 — Cancelación Total Anticipada',
-          3: 'Escenario 3 — Cambio a Lote Menor Cuantía',
-          4: 'Escenario 4 — Cambio a Lote Mayor / Plazo',
-          5: 'Escenario 5 — Abono Extraordinario Capital'
-        };
-        document.getElementById('scenarioTitle').textContent = escTitles[currentScenario];
-        document.getElementById('pEscenario').textContent = escTitles[currentScenario];
-
-        [1, 2, 3, 4, 5].forEach((n) => {
-          document.getElementById(`esc${n}Body`).classList.toggle('hidden', n !== currentScenario);
-        });
-
-        if (currentScenario === 1) {
-          document.getElementById('scheduleTitle').textContent = 'Cronograma de Pagos (Método INVERPRO — Regla del 78)';
-          renderComparativa(base);
-          renderTable(schedBase, null);
-        } else if (currentScenario === 2) {
-          let k = Math.max(1, Math.min(base.plazo, Math.floor(Number(document.getElementById('e2Mes').value) || 1)));
-          const ajustePct = Number(document.getElementById('e2AjustePct').value) || 0;
-          const mora = Math.max(0, Number(document.getElementById('e2Mora').value) || 0);
-          const saldoInsoluto = schedBase.rows[k - 1].saldoFinal;
-          const ajusteUsd = r2(saldoInsoluto * (ajustePct / 100));
-          const totalLiquidar = r2(saldoInsoluto + ajusteUsd + mora);
-          let interesesFuturos = 0;
-          for (let i = k; i < schedBase.rows.length; i++) {
-            interesesFuturos = r2(interesesFuturos + schedBase.rows[i].interes);
-          }
-          const ahorroNeto = r2(interesesFuturos - ajusteUsd);
-          document.getElementById('e2Result').innerHTML = `
-            <div class="result-grid">
-              <div class="r-item"><div class="r-lbl">Saldo Capital Insoluto (tras cuota ${k})</div><div class="r-val">${fmt(saldoInsoluto)}</div></div>
-              <div class="r-item"><div class="r-lbl">Ajuste (${ajustePct >= 0 ? '+' : ''}${ajustePct.toFixed(2)}%)</div><div class="r-val">${fmt(ajusteUsd)}</div></div>
-              <div class="r-item"><div class="r-lbl">Total Liquidación (+ Mora ${fmt(mora)})</div><div class="r-val">${fmt(totalLiquidar)}</div></div>
-              <div class="r-item"><div class="r-lbl">Ahorro Neto de Intereses Futuros</div><div class="r-val" style="color:var(--success);">${fmt(ahorroNeto)}</div></div>
-            </div>
-          `;
-          document.getElementById('scheduleTitle').textContent = `Cronograma Original (Resaltada cuota de corte k = ${k})`;
-          renderTable(schedBase, k);
-        } else if (currentScenario === 3 || currentScenario === 4) {
-          const pfx = currentScenario === 3 ? 'e3' : 'e4';
-          let k = Math.max(1, Math.min(base.plazo, Math.floor(Number(document.getElementById(`${pfx}Mes`).value) || 1)));
-          const retPct = Math.max(0, Math.min(100, Number(document.getElementById(`${pfx}RetPct`).value) || 0));
-          const nuevoPrecio = Math.max(0, Number(document.getElementById(`${pfx}NuevoPrecio`).value) || 0);
-          const nuevoPlazo = Math.max(1, Math.floor(Number(document.getElementById(`${pfx}NuevoPlazo`).value) || 1));
-          const nuevaTasa = Math.max(0, Number(document.getElementById(`${pfx}NuevaTasa`).value) || 0);
-
-          let amortPagada = 0;
-          for (let i = 0; i < k; i++) {
-            amortPagada = r2(amortPagada + schedBase.rows[i].amort);
-          }
-          const capitalAportado = r2(base.inicialUsd + amortPagada);
-          const retencionUsd = r2(capitalAportado * (retPct / 100));
-          const capitalNeto = r2(capitalAportado - retencionUsd);
-
-          const targetBox = document.getElementById(`${pfx}Result`);
-          if (capitalNeto >= nuevoPrecio) {
-            const saldoFavor = r2(capitalNeto - nuevoPrecio);
-            targetBox.className = 'result-box success';
-            targetBox.innerHTML = `
-              <div class="result-grid">
-                <div class="r-item"><div class="r-lbl">Capital Amortizado (Inicial + ${k} cuotas)</div><div class="r-val">${fmt(capitalAportado)}</div></div>
-                <div class="r-item"><div class="r-lbl">Capital Neto Trasladable (-${retPct}%)</div><div class="r-val">${fmt(capitalNeto)}</div></div>
-                <div class="r-item"><div class="r-lbl">Estado Nuevo Lote (${fmt(nuevoPrecio)})</div><div class="r-val" style="color:var(--success);">100% CANCELADO</div></div>
-                <div class="r-item"><div class="r-lbl">Saldo a Favor del Cliente</div><div class="r-val" style="color:var(--success);">${fmt(saldoFavor)}</div></div>
-              </div>
-            `;
-            document.getElementById('scheduleTitle').textContent = 'Nuevo Lote Cancelado al 100% — Sin Financiamiento Pendiente';
-            renderTable(calcularCronogramaINVERPRO(0, nuevaTasa, 1), null);
-          } else {
-            const nuevoSaldo = r2(nuevoPrecio - capitalNeto);
-            const nuevoSched = calcularCronogramaINVERPRO(nuevoSaldo, nuevaTasa, nuevoPlazo);
-            targetBox.className = 'result-box';
-            targetBox.innerHTML = `
-              <div class="result-grid">
-                <div class="r-item"><div class="r-lbl">Capital Amortizado (Inicial + ${k} cuotas)</div><div class="r-val">${fmt(capitalAportado)}</div></div>
-                <div class="r-item"><div class="r-lbl">Capital Neto Trasladable (-${retPct}%)</div><div class="r-val">${fmt(capitalNeto)}</div></div>
-                <div class="r-item"><div class="r-lbl">Nuevo Saldo a Financiar</div><div class="r-val">${fmt(nuevoSaldo)}</div></div>
-                <div class="r-item"><div class="r-lbl">Nueva Cuota Fija (${nuevoPlazo} m)</div><div class="r-val">${fmt(nuevoSched.cuotaFija)}</div></div>
-              </div>
-            `;
-            document.getElementById('scheduleTitle').textContent = `Nuevo Cronograma — Lote ${fmt(nuevoPrecio)} (${nuevoPlazo} meses)`;
-            renderTable(nuevoSched, null);
-          }
-        } else if (currentScenario === 5) {
-          let k = Math.max(1, Math.min(base.plazo - 1, Math.floor(Number(document.getElementById('e5Mes').value) || 1)));
-          const abono = Math.max(0, Number(document.getElementById('e5Abono').value) || 0);
-          const modo = document.getElementById('e5Modo').value;
-
-          const saldoTrasK = schedBase.rows[k - 1].saldoFinal;
-          const nuevoSaldo = r2(Math.max(0, saldoTrasK - abono));
-          const plazoRestante = Math.max(1, base.plazo - k);
-
-          if (nuevoSaldo <= 0) {
-            document.getElementById('e5Result').innerHTML = `
-              <div class="result-grid">
-                <div class="r-item"><div class="r-lbl">Saldo tras cuota ${k}</div><div class="r-val">${fmt(saldoTrasK)}</div></div>
-                <div class="r-item"><div class="r-lbl">Abono Extraordinario</div><div class="r-val">${fmt(abono)}</div></div>
-                <div class="r-item"><div class="r-lbl">Nuevo Saldo</div><div class="r-val" style="color:var(--success);">$ 0.00 (CANCELADO)</div></div>
-                <div class="r-item"><div class="r-lbl">Excedente a favor</div><div class="r-val">${fmt(Math.max(0, abono - saldoTrasK))}</div></div>
-              </div>
-            `;
-            document.getElementById('scheduleTitle').textContent = 'Deuda Cancelada con Abono Extraordinario';
-            renderTable(calcularCronogramaINVERPRO(0, base.tasa, 1), null);
-          } else if (modo === 'A') {
-            const schedNew = calcularCronogramaINVERPRO(nuevoSaldo, base.tasa, plazoRestante);
-            document.getElementById('e5Result').innerHTML = `
-              <div class="result-grid">
-                <div class="r-item"><div class="r-lbl">Saldo tras cuota ${k}</div><div class="r-val">${fmt(saldoTrasK)}</div></div>
-                <div class="r-item"><div class="r-lbl">Nuevo Saldo Capital</div><div class="r-val">${fmt(nuevoSaldo)}</div></div>
-                <div class="r-item"><div class="r-lbl">Plazo Restante (sin cambio)</div><div class="r-val">${plazoRestante} meses</div></div>
-                <div class="r-item"><div class="r-lbl">Nueva Cuota Mensual Reducida</div><div class="r-val" style="color:var(--success);">${fmt(schedNew.cuotaFija)}</div></div>
-              </div>
-            `;
-            document.getElementById('scheduleTitle').textContent = `Nuevo Cronograma Restante — Modalidad A (${plazoRestante} meses)`;
-            renderTable(schedNew, null);
-          } else {
-            // Mode B: Maintain monthly installment and reduce term
-            const cuotaObj = schedBase.cuotaFija;
-            const denom = cuotaObj - (nuevoSaldo * (base.tasa / 100));
-            let nuevoPlazoRest = plazoRestante;
-            if (denom > 0) {
-              nuevoPlazoRest = Math.max(1, Math.ceil(nuevoSaldo / denom));
-            }
-            const schedNew = calcularCronogramaINVERPRO(nuevoSaldo, base.tasa, nuevoPlazoRest);
-            const mesesAhorrados = Math.max(0, plazoRestante - nuevoPlazoRest);
-            document.getElementById('e5Result').innerHTML = `
-              <div class="result-grid">
-                <div class="r-item"><div class="r-lbl">Nuevo Saldo Capital</div><div class="r-val">${fmt(nuevoSaldo)}</div></div>
-                <div class="r-item"><div class="r-lbl">Cuota Objetivo Original</div><div class="r-val">${fmt(cuotaObj)}</div></div>
-                <div class="r-item"><div class="r-lbl">Nuevo Plazo Restante</div><div class="r-val" style="color:var(--success);">${nuevoPlazoRest} meses (-${mesesAhorrados} m)</div></div>
-                <div class="r-item"><div class="r-lbl">Cuota Resultante</div><div class="r-val">${fmt(schedNew.cuotaFija)}</div></div>
-              </div>
-            `;
-            document.getElementById('scheduleTitle').textContent = `Nuevo Cronograma Restante — Modalidad B (${nuevoPlazoRest} meses)`;
-            renderTable(schedNew, null);
-          }
-        }
+        wrapper.classList.toggle('exclude-print', !document.getElementById('chkIncludeLegal').checked);
       }
 
-      window.emitirProformaPDF = function () {
+      function scheduleUpdate(delayMs) {
+        if (calcTimer) clearTimeout(calcTimer);
+        calcTimer = setTimeout(() => {
+          calcTimer = null;
+          updateAll();
+        }, delayMs || 0);
+      }'''
+
+assert old_js_tail in html, "old_js_tail not found"
+html = html.replace(old_js_tail, new_js_tail)
+
+# Replace emitirProformaPDF with safe flush + print + fallback notice
+old_print = r'''      window.emitirProformaPDF = function () {
         const num = generarNumeroProforma();
         document.getElementById('pProformaNum').textContent = num;
         document.getElementById('badgeProforma').textContent = num;
         updateAll();
         window.print();
-      };
+      };'''
 
-      window.restaurarTextoBase = function () {
-        document.getElementById('txtLegalNotes').value = TEXTO_BASE_LEGAL;
+new_print = r'''      window.emitirProformaPDF = function () {
+        if (isPrinting) return;
+        isPrinting = true;
+        if (calcTimer) {
+          clearTimeout(calcTimer);
+          calcTimer = null;
+        }
+        const num = generarNumeroProforma();
+        document.getElementById('pProformaNum').textContent = num;
+        document.getElementById('badgeProforma').textContent = num;
         updateAll();
-      };
 
-      // Event Listeners
+        requestAnimationFrame(() => {
+          setTimeout(() => {
+            try {
+              window.print();
+            } catch (err) {
+              alert('No se pudo abrir el diálogo de impresión automáticamente. Usa Ctrl+P / Cmd+P o el menú del navegador (Compartir / Imprimir).');
+            } finally {
+              setTimeout(() => { isPrinting = false; }, 500);
+            }
+          }, 40);
+        });
+      };'''
+
+assert old_print in html, "old_print not found"
+html = html.replace(old_print, new_print)
+
+# Update bindEvents to debounce math inputs and keep text metadata lightweight
+old_bind = r'''      // Event Listeners
       function bindEvents() {
         ['inPrecioM2', 'inArea', 'inTasaMensual', 'inPlazo', 'inCliente', 'inDni', 'inTelefono', 'inProyecto', 'inAsesor', 'inFecha',
          'e2Mes', 'e2AjustePct', 'e2Mora',
@@ -1320,77 +197,80 @@
         document.getElementById('inInicialUsd').addEventListener('input', () => {
           syncInicialDesdeUsd();
           updateAll();
+        });'''
+
+new_bind = r'''      // Event Listeners
+      function bindEvents() {
+        const textIds = ['inCliente', 'inDni', 'inTelefono', 'inProyecto', 'inAsesor', 'inFecha', 'txtLegalNotes', 'chkIncludeLegal'];
+        textIds.forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) {
+            el.addEventListener('input', updateTextMetaOnly);
+            el.addEventListener('change', updateTextMetaOnly);
+          }
         });
 
-        document.querySelectorAll('.term-pill').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            document.getElementById('inPlazo').value = btn.dataset.term;
-            document.querySelectorAll('.term-pill').forEach((b) => b.classList.remove('active'));
-            btn.classList.add('active');
-            updateAll();
-          });
+        ['inPrecioM2', 'inArea', 'inTasaMensual', 'inPlazo',
+         'e2Mes', 'e2AjustePct', 'e2Mora',
+         'e3Mes', 'e3RetPct', 'e3NuevoPrecio', 'e3NuevoPlazo', 'e3NuevaTasa',
+         'e4Mes', 'e4RetPct', 'e4NuevoPrecio', 'e4NuevoPlazo', 'e4NuevaTasa',
+         'e5Mes', 'e5Abono', 'e5Modo'
+        ].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) {
+            el.addEventListener('input', () => {
+              if (id === 'inPrecioM2' || id === 'inArea') syncInicialDesdePct();
+              if (id === 'inPlazo') {
+                const v = String(el.value);
+                document.querySelectorAll('.term-pill').forEach((b) => {
+                  b.classList.toggle('active', b.dataset.term === v);
+                });
+              }
+              scheduleUpdate(140);
+            });
+            el.addEventListener('change', updateAll);
+          }
         });
 
-        document.querySelectorAll('.tab-btn').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            currentScenario = Number(btn.dataset.esc);
-            document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
-            btn.classList.add('active');
-            updateAll();
-          });
+        document.getElementById('inInicialPct').addEventListener('input', () => {
+          syncInicialDesdePct();
+          scheduleUpdate(140);
         });
+        document.getElementById('inInicialUsd').addEventListener('input', () => {
+          syncInicialDesdeUsd();
+          scheduleUpdate(140);
+        });'''
 
-        document.getElementById('fileLegalTxt').addEventListener('change', function (e) {
-          const file = e.target.files[0];
-          if (!file) return;
-          const reader = new FileReader();
-          reader.onload = function (ev) {
-            document.getElementById('txtLegalNotes').value = ev.target.result;
-            updateAll();
-          };
-          reader.readAsText(file, 'UTF-8');
-        });
-      }
+assert old_bind in html, "old_bind not found"
+html = html.replace(old_bind, new_bind)
 
-      // DOM Protection for Authorship Credit (MutationObserver + Periodic Check)
-      function ensureProtectedFooter() {
-        let footer = document.getElementById(FOOTER_ID);
-        if (!footer) {
-          footer = document.createElement('footer');
-          footer.id = FOOTER_ID;
-          footer.innerHTML = FOOTER_HTML;
-          document.body.appendChild(footer);
-        } else if (footer.innerHTML.trim() !== FOOTER_HTML.trim()) {
-          footer.innerHTML = FOOTER_HTML;
-        }
-        footer.style.display = 'block';
-        footer.style.visibility = 'visible';
-        footer.style.opacity = '1';
-      }
-
-      function initProtection() {
+# Narrow MutationObserver to only watch footer removal/children (not subtree/attributes of whole body)
+old_obs = r'''      function initProtection() {
         ensureProtectedFooter();
         const observer = new MutationObserver(() => {
           ensureProtectedFooter();
         });
         observer.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true });
         setInterval(ensureProtectedFooter, 1500);
-      }
+      }'''
 
-      // Init
-      document.addEventListener('DOMContentLoaded', () => {
-        const hoy = new Date();
-        document.getElementById('inFecha').value = hoy.toISOString().split('T')[0];
-        const num = generarNumeroProforma();
-        document.getElementById('badgeProforma').textContent = num;
-        document.getElementById('pProformaNum').textContent = num;
-        document.getElementById('txtLegalNotes').value = TEXTO_BASE_LEGAL;
-        syncInicialDesdePct();
-        bindEvents();
-        updateAll();
-        initProtection();
-      });
-    })();
-  </script>
-</body>
-</html>
+new_obs = r'''      function initProtection() {
+        ensureProtectedFooter();
+        const observer = new MutationObserver(() => {
+          const footer = document.getElementById(FOOTER_ID);
+          if (!footer || footer.innerHTML.trim() !== FOOTER_HTML.trim()) {
+            ensureProtectedFooter();
+          }
+        });
+        observer.observe(document.body, { childList: true });
+        setInterval(ensureProtectedFooter, 5000);
+      }'''
+
+assert old_obs in html, "old_obs not found"
+html = html.replace(old_obs, new_obs)
+
+out_name = "Proyeccion_Financiamiento_INVERPRO-v2.1.html"
+with open(out_name, "w", encoding="utf-8") as f:
+    f.write(html)
+
+print(f"Generado: {out_name} ({len(html)} bytes)")
